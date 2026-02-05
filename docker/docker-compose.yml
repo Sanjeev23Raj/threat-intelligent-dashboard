@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: threatdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  ingestion-service:
+    build:
+      context: ../backend/ingestion-service
+      dockerfile: ../../docker/Dockerfile.backend
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/threatdb
+
+  frontend:
+    build:
+      context: ../frontend/dashboard-ui
+      dockerfile: ../../docker/Dockerfile.frontend
+    ports:
+      - "3000:80"

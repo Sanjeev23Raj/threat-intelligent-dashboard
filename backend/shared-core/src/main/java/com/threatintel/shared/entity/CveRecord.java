@@ -1,8 +1,6 @@
 package com.threatintel.shared.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
 
@@ -10,14 +8,19 @@ import java.time.LocalDateTime;
 @Table(name = "cve_records")
 @Data
 public class CveRecord {
+
     @Id
-    private String id; // CVE-XXXX-XXXX
-    
+    @Column(name = "cve_id", length = 20)
+    private String cveId;   // CVE-XXXX-XXXX
+
+    @Column(columnDefinition = "TEXT")
     private String description;
+
     private LocalDateTime publishedDate;
     private LocalDateTime lastModifiedDate;
-    private Double baseScore;
-    
+
+    private Double baseScore;   // CVSS base score
+
     // Risk Engine calculated fields
     private Double riskScore;
     private String severity;
